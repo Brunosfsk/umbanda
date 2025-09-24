@@ -1,0 +1,109 @@
+:root {
+  background-color: #191919;
+}
+
+.page-grid {
+  width: 100%;
+  display: flex;
+}
+
+.gallery {
+  /* height: 100vh; */
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #000;
+}
+
+.wrapper {
+  align-items: center;
+  display: flex;
+}
+
+/*.card {
+  display: absolute;
+  left: calc(50% - 40vh);
+}*/
+.card {
+  perspective: 500vh;
+  transform-style: preserve-3d;
+}
+
+.card-img {
+  height: 300px;
+  width: 80vh;
+  /* width: 400px; */
+  position: relative;
+  opacity: 0.5;
+  scale: 0.8;
+  will-change: inherit;
+}
+
+.active-element,
+.previousElement,
+.nextElement {
+  will-change: transform, opacity;
+}
+
+.one {
+  background-color: red;
+}
+
+.two {
+  background-color: black;
+}
+
+.three {
+  background-color: blue;
+}
+
+.four {
+  background-color: green;
+}
+
+.five {
+  background-color: yellow;
+}
+
+.thumbnails {
+  position: absolute;
+  bottom: 2em;
+  list-style: none;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.thumbnails li {
+  height: 60px;
+  width: 60px;
+  position: relative;
+  border: 2px solid white;
+  margin-top: -2px;
+}
+
+.card-thumbnail {
+  height: 60px;
+  width: 60px;
+}
+
+.go-left {
+  height: 100px;
+  width: 20px;
+  position: absolute;
+  background-color: purple;
+  top: calc(50% - 50px);
+  left: calc(50% - 41vh - 20px);
+  color: white;
+}
+
+.go-right {
+  height: 100px;
+  width: 20px;
+  position: absolute;
+  background-color: purple;
+  top: calc(50% - 50px);
+  right: calc(50% - 41vh - 20px);
+  color: white;
+}

@@ -1,0 +1,62 @@
+<svg width="400" height="500" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c3e50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#34495e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="figureGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#654321;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="500" fill="url(#backgroundGradient)"/>
+  
+  <!-- Peaceful aura -->
+  <circle cx="200" cy="250" r="180" fill="none" stroke="#87CEEB" stroke-width="2" opacity="0.3"/>
+  <circle cx="200" cy="250" r="160" fill="none" stroke="#B0E0E6" stroke-width="1" opacity="0.5"/>
+  
+  <!-- Shadow -->
+  <ellipse cx="200" cy="450" rx="60" ry="20" fill="#000" opacity="0.3"/>
+  
+  <!-- Body (sitting position) -->
+  <rect x="170" y="320" width="60" height="130" rx="30" fill="url(#figureGradient)"/>
+  
+  <!-- Head -->
+  <circle cx="200" cy="200" r="45" fill="url(#figureGradient)"/>
+  
+  <!-- White hair -->
+  <path d="M 160 180 Q 150 160 170 150 Q 200 140 230 150 Q 250 160 240 180" fill="#F5F5F5" opacity="0.9"/>
+  
+  <!-- Simple clothing -->
+  <rect x="165" y="300" width="70" height="120" rx="10" fill="#F5F5DC" opacity="0.8"/>
+  
+  <!-- Pipe -->
+  <line x1="250" y1="210" x2="280" y2="200" stroke="#8B4513" stroke-width="3"/>
+  <circle cx="285" cy="198" r="5" fill="#654321"/>
+  
+  <!-- Smoke from pipe -->
+  <path d="M 290 195 Q 300 185 295 175 Q 305 165 300 155" fill="none" stroke="#E6E6FA" stroke-width="2" opacity="0.6"/>
+  <path d="M 295 190 Q 310 180 305 170 Q 315 160 310 150" fill="none" stroke="#E6E6FA" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Walking stick -->
+  <line x1="130" y1="250" x2="130" y2="400" stroke="#8B4513" stroke-width="5"/>
+  <circle cx="130" cy="245" r="8" fill="#654321"/>
+  
+  <!-- Kind eyes -->
+  <circle cx="190" cy="190" r="2" fill="#4A4A4A"/>
+  <circle cx="210" cy="190" r="2" fill="#4A4A4A"/>
+  
+  <!-- Gentle smile -->
+  <path d="M 185 210 Q 200 220 215 210" fill="none" stroke="#4A4A4A" stroke-width="2"/>
+  
+  <!-- Spiritual symbols -->
+  <text x="200" y="80" text-anchor="middle" font-family="serif" font-size="24" fill="#87CEEB" opacity="0.7">☮</text>
+  <text x="320" y="180" text-anchor="middle" font-family="serif" font-size="20" fill="#B0E0E6" opacity="0.6">✨</text>
+  <text x="80" y="320" text-anchor="middle" font-family="serif" font-size="18" fill="#87CEEB" opacity="0.5">🕊</text>
+  
+  <!-- Title -->
+  <text x="200" y="480" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#87CEEB">PRETO VELHO</text>
+  <text x="200" y="495" text-anchor="middle" font-family="serif" font-size="12" fill="#B0E0E6">Sabedoria e Cura</text>
+</svg>
