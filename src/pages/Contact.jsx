@@ -1,7 +1,6 @@
 import { useRef, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Clouds, Cloud } from "@react-three/drei";
-import * as THREE from "three";
+import CloudsBackground from "../components/CloudsBackground";
 
 export default function Page() {
   const ref = useRef(null);
@@ -14,19 +13,14 @@ export default function Page() {
 
   return (
     <>
-      {/* Nuvens 3D como na página inicial */}
+      {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[10, 10, 5]} intensity={0.5} />
-          <Clouds material={THREE.MeshBasicMaterial}>
-            <Cloud segments={40} bounds={[10, 2, 2]} volume={10} color="white" opacity={0.4} />
-            <Cloud seed={1} scale={2} volume={5} color="white" fade={100} opacity={0.35} />
-            <Cloud seed={2} position={[5, -2, -5]} scale={1.5} volume={3} color="white" opacity={0.3} />
-            <Cloud seed={3} position={[-3, 3, -3]} scale={1.2} volume={4} color="white" opacity={0.4} />
-            <Cloud seed={4} position={[2, 4, -8]} scale={1.8} volume={6} color="white" opacity={0.25} />
-            <Cloud seed={5} position={[-8, -1, 2]} scale={1.3} volume={4} color="white" opacity={0.3} />
-          </Clouds>
+          <CloudsBackground 
+            intensity={0.8}
+            opacity={0.4}
+            color="white"
+          />
         </Canvas>
       </div>
 
