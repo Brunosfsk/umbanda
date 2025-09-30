@@ -1,4 +1,6 @@
 import { useRef, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import CloudsBackground from "../components/CloudsBackground";
 
 export default function Page() {
   const mainRef = useRef(null);
@@ -10,15 +12,15 @@ export default function Page() {
 
   return (
     <>
-      {/* Nuvens suaves */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-12 left-12 w-32 h-80 bg-white/15 rounded-full blur-3xl animate-pulse" style={{animationDuration: '8s'}}></div>
-        <div className="absolute top-40 right-8 w-28 h-72 bg-white/12 rounded-full blur-3xl animate-pulse" style={{animationDuration: '10s', animationDelay: '2s'}}></div>
-        <div className="absolute bottom-40 left-1/5 w-36 h-88 bg-white/10 rounded-full blur-3xl animate-pulse" style={{animationDuration: '12s', animationDelay: '4s'}}></div>
-        <div className="absolute bottom-16 right-1/4 w-30 h-76 bg-white/18 rounded-full blur-3xl animate-pulse" style={{animationDuration: '9s', animationDelay: '1s'}}></div>
-        <div className="absolute top-2/3 left-2/3 w-24 h-64 bg-white/16 rounded-full blur-3xl animate-pulse" style={{animationDuration: '11s', animationDelay: '3s'}}></div>
-        <div className="absolute top-1/4 left-1/2 w-34 h-84 bg-white/14 rounded-full blur-3xl animate-pulse" style={{animationDuration: '7s', animationDelay: '1.5s'}}></div>
-        <div className="absolute bottom-1/3 right-1/3 w-26 h-68 bg-white/13 rounded-full blur-3xl animate-pulse" style={{animationDuration: '13s', animationDelay: '2.5s'}}></div>
+      {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
+      <div className="fixed inset-0 pointer-events-none -z-10">
+        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+          <CloudsBackground 
+            intensity={0.7}
+            opacity={0.35}
+            color="#ffffff"
+          />
+        </Canvas>
       </div>
       
       <section className="relative grid py-50 z-10" id="sec-1">

@@ -1,4 +1,6 @@
 import { useRef, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import CloudsBackground from "../components/CloudsBackground";
 
 export default function Page() {
   const ref = useRef(null);
@@ -11,15 +13,15 @@ export default function Page() {
 
   return (
     <>
-      {/* Nuvens suaves */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-20 left-16 w-80 h-40 bg-white/15 rounded-full blur-3xl animate-pulse" style={{animationDuration: '3s'}}></div>
-        <div className="absolute top-48 right-12 w-64 h-32 bg-white/12 rounded-full blur-3xl animate-pulse" style={{animationDuration: '4s', animationDelay: '1s'}}></div>
-        <div className="absolute top-80 left-1/4 w-72 h-36 bg-white/10 rounded-full blur-3xl animate-pulse" style={{animationDuration: '3.5s', animationDelay: '2s'}}></div>
-        <div className="absolute bottom-40 right-20 w-88 h-44 bg-white/18 rounded-full blur-3xl animate-pulse" style={{animationDuration: '4.5s', animationDelay: '0.5s'}}></div>
-        <div className="absolute bottom-16 left-12 w-76 h-38 bg-white/14 rounded-full blur-3xl animate-pulse" style={{animationDuration: '3.8s', animationDelay: '3s'}}></div>
-        <div className="absolute top-1/2 right-1/4 w-56 h-28 bg-white/16 rounded-full blur-3xl animate-pulse" style={{animationDuration: '3.2s', animationDelay: '1.5s'}}></div>
-        <div className="absolute bottom-1/4 left-1/3 w-68 h-34 bg-white/13 rounded-full blur-3xl animate-pulse" style={{animationDuration: '4.2s', animationDelay: '2.5s'}}></div>
+      {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
+      <div className="fixed inset-0 pointer-events-none -z-10">
+        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+          <CloudsBackground 
+            intensity={0.8}
+            opacity={0.4}
+            color="#ffffff"
+          />
+        </Canvas>
       </div>
       
       <section ref={ref} className="relative grid py-50 z-10" id="sec-1">

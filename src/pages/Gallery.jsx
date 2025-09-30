@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
+import { Canvas } from "@react-three/fiber";
+import CloudsBackground from "../components/CloudsBackground";
 
 import { RowsPhotoAlbum } from "react-photo-album";
 import "react-photo-album/rows.css";
@@ -29,15 +31,15 @@ export default function Page() {
 
   return (
     <>
-      {/* Nuvens suaves */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-16 left-16 w-32 h-32 bg-white/12 rounded-full blur-3xl animate-pulse" style={{animationDuration: '6s'}}></div>
-        <div className="absolute top-40 right-12 w-28 h-28 bg-white/15 rounded-full blur-3xl animate-pulse" style={{animationDuration: '7s', animationDelay: '1s'}}></div>
-        <div className="absolute bottom-32 left-1/4 w-36 h-36 bg-white/10 rounded-full blur-3xl animate-pulse" style={{animationDuration: '8s', animationDelay: '2s'}}></div>
-        <div className="absolute bottom-20 right-1/3 w-30 h-30 bg-white/18 rounded-full blur-3xl animate-pulse" style={{animationDuration: '6.5s', animationDelay: '0.5s'}}></div>
-        <div className="absolute top-1/2 left-2/3 w-24 h-24 bg-white/16 rounded-full blur-3xl animate-pulse" style={{animationDuration: '7.5s', animationDelay: '1.5s'}}></div>
-        <div className="absolute top-1/3 left-1/2 w-34 h-34 bg-white/14 rounded-full blur-3xl animate-pulse" style={{animationDuration: '6.8s', animationDelay: '0.8s'}}></div>
-        <div className="absolute bottom-1/3 right-1/4 w-26 h-26 bg-white/13 rounded-full blur-3xl animate-pulse" style={{animationDuration: '7.2s', animationDelay: '1.2s'}}></div>
+      {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
+      <div className="fixed inset-0 pointer-events-none -z-10">
+        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+          <CloudsBackground 
+            intensity={0.8}
+            opacity={0.4}
+            color="#ffffff"
+          />
+        </Canvas>
       </div>
       
       <style jsx>{`
@@ -59,7 +61,7 @@ export default function Page() {
       </section>
 
       {/* Gallery Section */}
-      <section className="py-20 bg-gray-50" ref={mainRef}>
+      <section className="py-20 bg-gray-50 relative z-10" ref={mainRef}>
         <div className="container mx-auto px-4">
           {/* Gallery Instructions */}
           <div className="bg-white rounded-xl shadow-lg p-8 mb-12">

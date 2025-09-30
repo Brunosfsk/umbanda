@@ -14,7 +14,7 @@ export default function Page() {
   return (
     <>
       {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div className="fixed inset-0 pointer-events-none -z-10">
         <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
           <CloudsBackground intensity={0.9} opacity={0.45} color="#ffffff" />
         </Canvas>

@@ -1,4 +1,6 @@
 import { useRef, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import CloudsBackground from "../components/CloudsBackground";
 
 export default function Page() {
   const mainRef = useRef(null);
@@ -10,36 +12,15 @@ export default function Page() {
 
   return (
     <>
-      {/* Nuvens suaves */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div
-          className="absolute top-16 left-20 w-48 h-32 bg-white/12 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "8s" }}
-        ></div>
-        <div
-          className="absolute top-32 right-16 w-40 h-28 bg-white/15 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "10s", animationDelay: "2s" }}
-        ></div>
-        <div
-          className="absolute bottom-32 left-1/4 w-56 h-36 bg-white/10 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "12s", animationDelay: "4s" }}
-        ></div>
-        <div
-          className="absolute bottom-20 right-1/3 w-44 h-30 bg-white/18 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "9s", animationDelay: "1s" }}
-        ></div>
-        <div
-          className="absolute top-1/2 left-1/2 w-36 h-24 bg-white/14 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "11s", animationDelay: "3s" }}
-        ></div>
-        <div
-          className="absolute top-1/3 left-3/4 w-52 h-34 bg-white/16 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "7s", animationDelay: "1.5s" }}
-        ></div>
-        <div
-          className="absolute bottom-1/4 right-1/5 w-38 h-26 bg-white/13 rounded-full blur-3xl animate-pulse"
-          style={{ animationDuration: "13s", animationDelay: "2.5s" }}
-        ></div>
+      {/* Nuvens 3D com movimento usando o novo CloudsBackground */}
+      <div className="fixed inset-0 pointer-events-none -z-10">
+        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
+          <CloudsBackground 
+            intensity={0.7}
+            opacity={0.35}
+            color="#ffffff"
+          />
+        </Canvas>
       </div>
 
       <section className="relative grid py-50 z-10" id="sec-1">

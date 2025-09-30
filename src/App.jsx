@@ -722,7 +722,7 @@ function App() {
           <Outlet />
         </div>
 
-        <footer className="bg-white dark:bg-gray-900">
+        <footer className="bg-white dark:bg-gray-900 relative z-20">
           <div className="container mx-auto w-full">
             <div className="grid grid-cols-2 gap-8 px-4 py-6 lg:py-8 md:grid-cols-3">
               <div>
